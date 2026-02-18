@@ -8,7 +8,9 @@
     <script src="https://cdn.tailwindcss.com"></script>
   </head>
 
-  <body class="min-h-screen bg-gray-900 flex items-center justify-center">
+  <body
+    class="min-h-screen bg-black from-indigo-500 to-purple-600 flex items-center justify-center"
+  >
     <section class="bg-white rounded-2xl shadow-xl p-8 w-full max-w-md">
       <h1 class="text-2xl font-bold text-gray-800 text-center mb-6">
         ¿Cuántas vocales tiene tu frase?
@@ -41,27 +43,41 @@
         </p>
       </main>
     </section>
-  </body>
-  <script>
-    const btn_text = document.querySelector("#btn-text");
-    const result = document.querySelector("#result");
 
-    const vocales = "aeiou";
-    const vocalesEncontradas = [];
-    function comparar() {
-      const texto = document.querySelector("#texto").value.toLowerCase().trim();
+    <script>
+      const btnText = document.querySelector("#btn-text");
+      const result = document.querySelector("#result");
+      const vocales = "aeiou";
 
-      for (let letra of texto) {
-        if (vocales.includes(letra)) {
-          vocalesEncontradas.push(letra);
-          result.textContent =
-            "las vocales encontradas fueron " + vocalesEncontradas;
-          result.className = "text-center text-green-600 font-medium";
+      btnText.addEventListener("click", () => {
+        const texto = document
+          .querySelector("#texto")
+          .value.trim()
+          .toLowerCase();
+
+        if (texto === "") {
+          result.textContent = "Por favor ingresa una frase";
+          result.className = "text-center text-red-500 font-medium";
+          return;
         }
-      }
-    }
-    btn_text.addEventListener("click", () => {
-      comparar();
-    });
-  </script>
+
+        const vocalesEncontradas = [];
+
+        for (let letra of texto) {
+          if (vocales.includes(letra)) {
+            vocalesEncontradas.push(letra);
+          }
+        }
+
+        if (vocalesEncontradas.length > 0) {
+          result.textContent =
+            "Vocales encontradas: " + vocalesEncontradas.join(", ");
+          result.className = "text-center text-green-600 font-medium";
+        } else {
+          result.textContent = "No se encontraron vocales";
+          result.className = "text-center text-yellow-600 font-medium";
+        }
+      });
+    </script>
+  </body>
 </html>
